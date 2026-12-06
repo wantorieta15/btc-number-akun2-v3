@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Call the Bitcoin number -- Akun 2, v3. Fade-under-the-high call.
 
-Entry (247 characters, 1-280 gate):
+Entry (259 characters, 1-280 gate):
 
     Bitcoin $44,400 at 00:00 UTC on 8 December 2026 because the $4,536
     rally from the $40,811 low to the $45,347 high already faded $321 and
-    stalls under that high, so price drifts $626 below spot as nobody
-    chases into the Fed meeting on 8-9 December.
+    stalls under that high, so price drifts $626 below the $45,026 spot
+    as nobody chases into the Fed meeting on 8-9 December.
 
 Live anchors (Coinbase, 6 Dec 2026 11:36 UTC / 19:36 WITA):
-- Spot $45,025.61 (api.coinbase.com/v2/prices/BTC-USD/spot).
+- Spot $45,025.61 (api.coinbase.com/v2/prices/BTC-USD/spot), named in
+  the text as the $45,026 spot so the fade and the drift are checkable
+  inside the text itself: 45,347 - 45,026 = $321 and 45,026 - 44,400
+  = $626, both exact. The stats endpoint's "last" $44,973.11 is a
+  different feed at a different instant and is NOT used in the text;
+  only the spot anchors the numbers.
 - 24h stats (api.exchange.coinbase.com/products/BTC-USD/stats):
   high $45,346.80, low $40,810.66, last $44,973.11.
 - Range = 45,346.80 - 40,810.66 = $4,536.14, so $4,536.
@@ -43,12 +48,12 @@ import os
 ENTRY = (
     "Bitcoin $44,400 at 00:00 UTC on 8 December 2026 because the $4,536 "
     "rally from the $40,811 low to the $45,347 high already faded $321 "
-    "and stalls under that high, so price drifts $626 below spot as "
-    "nobody chases into the Fed meeting on 8-9 December."
+    "and stalls under that high, so price drifts $626 below the $45,026 "
+    "spot as nobody chases into the Fed meeting on 8-9 December."
 )
 
 MAX_CHARS = 280
-EXPECTED_NUMBERS = ("$44,400", "$4,536", "$40,811", "$45,347", "$321", "$626")
+EXPECTED_NUMBERS = ("$44,400", "$4,536", "$40,811", "$45,347", "$321", "$626", "$45,026")
 
 
 def check_numbers(text):
